@@ -1,9 +1,11 @@
 const std = @import("std");
 
 pub fn build(b: *std.Build) void {
+    if (b.option(bool, "source-only", "Expose source files without resolving SDK dependencies") orelse false) return;
     const target = b.standardTargetOptions(.{});
     const optimize = b.standardOptimizeOption(.{});
-    const sdk = b.dependency("zengy", .{ .target = target, .optimize = optimize, .@"sdk-only" = true });
+    const sdk = b.lazyDependency("zengy", .{ .target = target, .optimize = optimize, .@"sdk-only" = true }) orelse return;
+    const character = b.lazyDependency("character", .{ .target = target, .optimize = optimize }) orelse return;
     const zrecast = b.dependency("zrecast", .{ .target = target, .optimize = optimize });
 
     const navigation_mod = b.addModule("navigation_recast", .{
@@ -15,7 +17,7 @@ pub fn build(b: *std.Build) void {
     });
     navigation_mod.addImport("engine", sdk.module("engine"));
     navigation_mod.addImport("zengy", sdk.module("zengy"));
-    navigation_mod.addImport("character", sdk.module("character"));
+    navigation_mod.addImport("character", character.module("character"));
     navigation_mod.addImport("zrecast", zrecast.module("zrecast"));
 
     const test_mod = b.createModule(.{
@@ -27,7 +29,7 @@ pub fn build(b: *std.Build) void {
     });
     test_mod.addImport("engine", sdk.module("engine"));
     test_mod.addImport("zengy", sdk.module("zengy"));
-    test_mod.addImport("character", sdk.module("character"));
+    test_mod.addImport("character", character.module("character"));
     test_mod.addImport("navigation_recast", navigation_mod);
     test_mod.addImport("zrecast", zrecast.module("zrecast"));
     const tests = b.addTest(.{ .root_module = test_mod });
@@ -44,7 +46,7 @@ pub fn build(b: *std.Build) void {
     });
     example_mod.addImport("engine", sdk.module("engine"));
     example_mod.addImport("zengy", sdk.module("zengy"));
-    example_mod.addImport("character", sdk.module("character"));
+    example_mod.addImport("character", character.module("character"));
     example_mod.addImport("navigation_recast", navigation_mod);
     example_mod.addImport("zrecast", zrecast.module("zrecast"));
     const example = b.addExecutable(.{ .name = "navigation-village", .root_module = example_mod });
