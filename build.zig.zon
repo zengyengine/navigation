@@ -20,7 +20,7 @@
     },
     .paths = .{
         "build.zig",
-        "build.zig.zon",
+        "build.zig.zon", "zengy.toml",
         "src",
         "tests",
         "examples",

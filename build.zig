@@ -54,3 +54,21 @@ pub fn build(b: *std.Build) void {
     const example_step = b.step("run-village", "Run the headless village navigation example");
     example_step.dependOn(&run_example.step);
 }
+
+/// Consumer-owned composition uses one shared SDK module graph.
+pub fn createZengyModule(b: *std.Build, package: *std.Build.Dependency, sdk: *std.Build.Dependency, target: std.Build.ResolvedTarget, optimize: std.builtin.OptimizeMode, selected: *const std.StringHashMapUnmanaged(*std.Build.Module)) *std.Build.Module {
+    const character = selected.get("character") orelse @panic("Navigation requires the selected Character module");
+    const zrecast = package.builder.dependency("zrecast", .{ .target = target, .optimize = optimize });
+    const navigation_mod = b.createModule(.{
+        .root_source_file = package.path("src/root.zig"),
+        .target = target,
+        .optimize = optimize,
+        .link_libc = true,
+        .link_libcpp = true,
+    });
+    navigation_mod.addImport("engine", sdk.module("engine"));
+    navigation_mod.addImport("zengy", sdk.module("zengy"));
+    navigation_mod.addImport("character", character);
+    navigation_mod.addImport("zrecast", zrecast.module("zrecast"));
+    return navigation_mod;
+}
