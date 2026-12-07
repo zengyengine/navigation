@@ -3,7 +3,7 @@ const std = @import("std");
 pub fn build(b: *std.Build) void {
     const target = b.standardTargetOptions(.{});
     const optimize = b.standardOptimizeOption(.{});
-    const sdk = b.dependency("zengy", .{ .target = target, .optimize = optimize });
+    const sdk = b.dependency("zengy", .{ .target = target, .optimize = optimize, .@"sdk-only" = true });
     const zrecast = b.dependency("zrecast", .{ .target = target, .optimize = optimize });
 
     const navigation_mod = b.addModule("navigation_recast", .{
