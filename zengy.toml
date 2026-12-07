@@ -1,0 +1,11 @@
+name = "navigation"
+version = "0.1.0"
+engine = "0.3.0"
+[integration]
+registration = "static"
+module = "navigation_recast"
+entry = "module"
+
+[[requires]]
+name = "character"
+version = "0.1.0"
