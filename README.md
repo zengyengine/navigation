@@ -48,20 +48,11 @@ The navigation module declares engine.character.controller/1 as required, and th
 orders provider construction after character registration. For a development overlay, use
 navigation_recast.debug with zengy.renderer.gizmos.GizmoService and reusable caller-owned DebugLineSegment
 storage. The helper reports when that bounded buffer truncates the mesh view. The existing 3D
-gizmo renderer can submit the queued lines in a visual application. Run this package from a source
-checkout, or run the village target from the repository root:
+gizmo renderer can submit the queued lines in a visual application. Run standalone tests from this repository root:
 
-    cd packages/navigation
     zig build test --summary all
-    zig build run-village
 
-    cd ../..
-    zig build run-village
-
-The integration test with the real CharacterVirtual controller is an external consumer fixture:
-
-    cd tests/projects/navigation-jolt
-    zig build test --summary all
+For the maintainer village demonstration and real Jolt integration fixture, use a compatible [SDK checkout](https://github.com/zengyengine/zengy) and its explicit official integration tests.
 
 ## Agents, obstacles, and links
 
@@ -78,7 +69,7 @@ revision. The provider rejects routes through them and tries projected walkable 
 segments stay on the navmesh. The game must update the obstacle overlay along with its physics
 collider; the overlay does not create or remove physics bodies. Removing an obstacle invalidates
 cached paths so agents can replan. This single-region provider does not rebake or stream world
-tiles; Phase 7 can add region lifecycle and tile-cache integration.
+tiles; Region lifecycle and tile-cache integration are not promised by this release.
 
 Author off_mesh_connections with a game-owned user_id. When an agent reaches one, its state
 becomes traversing_link, active_off_mesh_link exposes the action id, and the intent is stopped.
@@ -99,6 +90,13 @@ later replan.
 The provider is distributed under the repository license. Its zrecast dependency and vendored
 RecastNavigation sources retain their upstream licenses; preserve those notices in redistributions.
 
-## Migration status
+## Published release and installation
 
-This is a source snapshot from the engine migration branch, not an independent package release. Standalone dependency wiring and compatibility tests must be completed before publishing.
+[v0.1.0](https://github.com/zengyengine/navigation/releases/tag/v0.1.0) is published for Zengy SDK v0.3.0. From a compatible managed game, run:
+
+```sh
+zengy add navigation
+zengy run
+```
+
+The CLI resolves compatible package pins and generates runtime composition. Character is resolved as an exact transitive dependency. Custom unmanaged applications explicitly integrate the public package API. Use the [registry](https://github.com/zengyengine/registry) for compatible published versions. For development, inspect build.zig.zon and zengy.toml and run the package's standalone tests with the pinned Zig toolchain. Main may contain post-release changes; published tags remain immutable.
