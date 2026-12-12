@@ -101,7 +101,7 @@ pub fn module() engine.Module {
     return .{
         .descriptor = .{
             .id = module_id,
-            .version = "0.1.0",
+            .version = "0.2.0",
             .provides_capabilities = &.{ "engine.navigation.mesh/1", "engine.navigation.agents/1" },
             .required_capabilities = &.{"engine.character.controller/1"},
         },
