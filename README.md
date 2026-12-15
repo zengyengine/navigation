@@ -90,13 +90,8 @@ later replan.
 The provider is distributed under the repository license. Its zrecast dependency and vendored
 RecastNavigation sources retain their upstream licenses; preserve those notices in redistributions.
 
-## Published release and installation
+## Zig Build integration
 
-[v0.1.0](https://github.com/zengyengine/navigation/releases/tag/v0.1.0) is published for Zengy SDK v0.3.0; 0.2.0 targets SDK 0.4 (`engine = "^0.4.0"`) and is not yet published. From a compatible managed game, run:
+Navigation is a normal Zig dependency and does not require the Zengy CLI or a package registry. Declare Navigation and its Character dependency in your project's `build.zig.zon`, then use Navigation's `createZengyModule` factory from your project build. Pass the Character module selected by the same build and the one SDK dependency chosen by your project. Register the returned module explicitly on your app; the runtime module registry still checks capability and lifecycle requirements.
 
-```sh
-zengy add navigation
-zengy run
-```
-
-The CLI resolves compatible package pins and generates runtime composition. Character is resolved as an exact transitive dependency. Custom unmanaged applications explicitly integrate the public package API. Use the [registry](https://github.com/zengyengine/registry) for compatible published versions. For development, inspect build.zig.zon and zengy.toml and run the package's standalone tests with the pinned Zig toolchain. Main may contain post-release changes; published tags remain immutable.
+The package pins its SDK and Character revisions for reproducible standalone tests. Run `zig build test` with Zig 0.17.1. `zig build run-village` runs the included headless example. Navigation 0.2.0 targets Zengy SDK 0.4.x and Character 0.2.x; 0.1.0 targets SDK 0.3.x.
