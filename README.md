@@ -94,4 +94,4 @@ RecastNavigation sources retain their upstream licenses; preserve those notices 
 
 Navigation is a normal Zig dependency and does not require the Zengy CLI or a package registry. Declare Navigation and its Character dependency in your project's `build.zig.zon`, then use Navigation's `createZengyModule` factory from your project build. Pass the Character module selected by the same build and the one SDK dependency chosen by your project. Register the returned module explicitly on your app; the runtime module registry still checks capability and lifecycle requirements.
 
-The package pins its SDK and Character revisions for reproducible standalone tests. Run `zig build test` with Zig 0.17.1. `zig build run-village` runs the included headless example. Navigation 0.2.0 targets Zengy SDK 0.4.x and Character 0.2.x; 0.1.0 targets SDK 0.3.x.
+The package pins its SDK and Character revisions for reproducible standalone tests. Run `zig build test` with Zig 0.17.1. `zig build run-village` runs the included headless example. Navigation 0.2.0 targets Zengy SDK 0.5.0 and Character 0.2.x; 0.1.0 targets SDK 0.3.x.
